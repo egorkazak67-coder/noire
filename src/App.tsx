@@ -1913,4 +1913,4 @@ export default function App() {
       <Footer navigate={navigate} />
     </div>
   );
-}export default App;
+
