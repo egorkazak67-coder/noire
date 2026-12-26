@@ -314,16 +314,16 @@ function Header({ currentPath, navigate }) {
       ref={headerRef}
       className="sticky top-0 z-50 w-full bg-[#12110F]/95 backdrop-blur-sm border-b border-white/[0.12]"
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 h-20 flex items-center justify-between">
         {/* Left: Wordmark + Micro-label */}
         <button
           onClick={() => handleNav('/')}
-          className="js-header-item flex items-baseline gap-4 text-left group focus:outline-none"
+          className="js-header-item flex items-baseline gap-3 text-left group focus:outline-none min-h-[44px] items-center"
         >
-          <span className="font-serif text-2xl tracking-[0.06em] text-[#F2EDE4] transition-opacity duration-300 group-hover:opacity-80">
+          <span className="font-serif text-2xl sm:text-3xl tracking-[0.06em] text-[#F2EDE4] transition-opacity duration-300 group-hover:opacity-80">
             NOIRÉ
           </span>
-          <span className="hidden sm:inline-block font-sans text-[10px] tracking-[0.2em] text-[#9E988E] uppercase">
+          <span className="hidden sm:inline-block font-sans text-[11px] tracking-[0.2em] text-[#9E988E] uppercase">
             PARIS · TWO MICHELIN STARS
           </span>
         </button>
@@ -336,13 +336,15 @@ function Header({ currentPath, navigate }) {
               <button
                 key={item.path}
                 onClick={() => handleNav(item.path)}
-                className={`js-header-item relative font-sans text-[10px] tracking-[0.18em] uppercase transition-colors duration-300 pb-1 border-b ${
-                  isActive
-                    ? 'text-[#F2EDE4] border-[#F2EDE4]'
-                    : 'text-[#9E988E] border-transparent hover:text-[#F2EDE4]'
+                aria-current={isActive ? 'page' : undefined}
+                className={`js-header-item relative font-sans text-[11px] tracking-[0.2em] uppercase transition-colors duration-300 py-2 ${
+                  isActive ? 'text-[#F2EDE4]' : 'text-[#9E988E] hover:text-[#F2EDE4]'
                 }`}
               >
                 {item.label}
+                {isActive && (
+                  <span className="absolute left-0 right-0 bottom-0 h-px bg-[#C9A96E]" />
+                )}
               </button>
             );
           })}
@@ -351,10 +353,10 @@ function Header({ currentPath, navigate }) {
         {/* Mobile Hamburger */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="js-header-item lg:hidden p-2 text-[#F2EDE4] focus:outline-none transition-transform duration-300 active:scale-95"
+          className="js-header-item lg:hidden p-3 -mr-2 text-[#F2EDE4] focus:outline-none transition-transform duration-300 active:scale-95 min-w-[44px] min-h-[44px] flex items-center justify-center"
           aria-label="Toggle navigation menu"
         >
-          {mobileOpen ? <X size={22} strokeWidth={1.5} /> : <Menu size={22} strokeWidth={1.5} />}
+          {mobileOpen ? <X size={26} strokeWidth={1.5} /> : <Menu size={26} strokeWidth={1.5} />}
         </button>
       </div>
 
@@ -364,9 +366,9 @@ function Header({ currentPath, navigate }) {
           ref={drawerRef}
           role="dialog"
           aria-label="Mobile navigation"
-          className="lg:hidden bg-[#12110F] border-b border-white/[0.12] px-6 py-6"
+          className="lg:hidden bg-[#12110F] border-b border-white/[0.12] px-6 py-8"
         >
-          <div className="flex flex-col gap-5">
+          <div className="flex flex-col gap-2">
             {NAV_ITEMS.map((item) => {
               const isActive = currentPath === item.path;
               return (
@@ -374,10 +376,10 @@ function Header({ currentPath, navigate }) {
                   key={item.path}
                   onClick={() => handleNav(item.path)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`js-mobile-nav-item text-left font-sans text-xs tracking-[0.2em] uppercase py-1 border-b transition-colors duration-300 ${
+                  className={`js-mobile-nav-item text-left font-sans text-sm tracking-[0.18em] uppercase py-4 border-b transition-colors duration-300 ${
                     isActive
                       ? 'text-[#F2EDE4] border-[#F2EDE4]/40'
-                      : 'text-[#9E988E] border-white/[0.06] hover:text-[#F2EDE4]'
+                      : 'text-[#9E988E] border-white/[0.08] hover:text-[#F2EDE4]'
                   }`}
                 >
                   {item.label}
@@ -399,41 +401,41 @@ function Footer({ navigate }) {
     <footer className="w-full bg-[#12110F] text-[#F2EDE4] border-t border-white/[0.12] px-6 md:px-12 py-14">
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 items-start">
         <div>
-          <p className="font-serif text-2xl tracking-[0.06em] mb-2">NOIRÉ</p>
-          <p className="font-sans text-[11px] text-[#9E988E]">
+          <p className="font-serif text-3xl tracking-[0.06em] mb-2">NOIRÉ</p>
+          <p className="font-sans text-sm text-[#9E988E]">
             An intimate expression of modern gastronomy.
           </p>
         </div>
-        <div className="font-sans text-[11px] text-[#9E988E] space-y-1">
-          <p className="text-[9px] tracking-[0.2em] uppercase text-[#F2EDE4] mb-2">
+        <div className="font-sans text-sm text-[#9E988E] space-y-1.5">
+          <p className="text-[11px] tracking-[0.2em] uppercase text-[#F2EDE4] mb-2">
             ADDRESS &amp; HOURS
           </p>
           <p className="text-[#F2EDE4]">14 Rue de l&apos;Université, 75007 Paris</p>
           <p>Wednesday – Sunday · 19:00 – 23:30</p>
           <p>+33 1 42 68 55 10</p>
         </div>
-        <div className="md:text-right font-sans text-[11px] text-[#9E988E]">
-          <p className="text-[9px] tracking-[0.2em] uppercase text-[#F2EDE4] mb-2">
+        <div className="md:text-right font-sans text-sm text-[#9E988E]">
+          <p className="text-[11px] tracking-[0.2em] uppercase text-[#F2EDE4] mb-3">
             NAVIGATION
           </p>
-          <div className="flex flex-wrap md:justify-end gap-x-4 gap-y-1 mb-4">
-            <button onClick={() => navigate('/philosophy')} className="hover:text-[#F2EDE4] transition-colors">
+          <div className="flex flex-wrap md:justify-end gap-x-5 gap-y-3 mb-5">
+            <button onClick={() => navigate('/philosophy')} className="hover:text-[#F2EDE4] transition-colors py-1">
               Philosophy
             </button>
-            <button onClick={() => navigate('/menu')} className="hover:text-[#F2EDE4] transition-colors">
+            <button onClick={() => navigate('/menu')} className="hover:text-[#F2EDE4] transition-colors py-1">
               Menu
             </button>
-            <button onClick={() => navigate('/experience')} className="hover:text-[#F2EDE4] transition-colors">
+            <button onClick={() => navigate('/experience')} className="hover:text-[#F2EDE4] transition-colors py-1">
               Experience
             </button>
-            <button onClick={() => navigate('/journal')} className="hover:text-[#F2EDE4] transition-colors">
+            <button onClick={() => navigate('/journal')} className="hover:text-[#F2EDE4] transition-colors py-1">
               Journal
             </button>
-            <button onClick={() => navigate('/reservations')} className="hover:text-[#F2EDE4] transition-colors">
+            <button onClick={() => navigate('/reservations')} className="hover:text-[#F2EDE4] transition-colors py-1">
               Reservations
             </button>
           </div>
-          <p className="text-[10px] text-[#9E988E]/70">© 2026 NOIRÉ Paris.</p>
+          <p className="text-xs text-[#9E988E]/70">© 2026 NOIRÉ Paris.</p>
         </div>
       </div>
     </footer>
@@ -453,34 +455,41 @@ function HomePage({ navigate }) {
   });
   const [submitted, setSubmitted] = useState(false);
 
-  const scopeRef = useEditorialGSAP((scope, { gsap }) => {
-    const heroTl = gsap.timeline({ defaults: { ease: LUXURY_EXPO } });
-    heroTl
-      .from('.js-home-wordmark', { y: 36, opacity: 0, duration: 1.1 })
-      .from(
-        '.js-home-hero-img',
-        { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.06, duration: 1.25 },
-        '-=0.75'
-      )
-      .from(
-        '.js-home-hero-copy',
-        { y: 18, opacity: 0, duration: 0.85, stagger: 0.12 },
-        '-=0.6'
-      );
+  const currentSlide = CAROUSEL_SLIDES[slideIdx];
 
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  const scopeRef = useEditorialGSAP((scope, { gsap }) => {
+    gsap.from('.js-home-wordmark', {
+      y: 30,
+      opacity: 0,
+      duration: 1.0,
+      ease: LUXURY_EXPO,
+    });
+    gsap.from('.js-home-hero-img', {
+      scale: 1.06,
+      duration: 1.4,
+      ease: LUXURY_EXPO,
+    });
+    gsap.from('.js-home-hero-copy', {
+      y: 22,
+      opacity: 0,
+      duration: 0.9,
+      stagger: 0.12,
+      delay: 0.2,
+      ease: LUXURY_EASE,
+    });
     gsap.from('.js-home-info-card', {
       y: 28,
       opacity: 0,
       duration: 0.85,
       stagger: 0.12,
       ease: LUXURY_EASE,
-      scrollTrigger: {
-        trigger: '.js-home-info-grid',
-        start: 'top 82%',
-        once: true,
-      },
+      scrollTrigger: { trigger: '.js-home-info-grid', start: 'top 82%', once: true },
     });
-
     gsap.to('.js-home-parallax-img', {
       yPercent: 10,
       ease: 'none',
@@ -491,82 +500,53 @@ function HomePage({ navigate }) {
         scrub: 0.6,
       },
     });
-
     gsap.from('.js-home-split-left', {
-      x: -24,
+      y: 24,
       opacity: 0,
       duration: 0.9,
       ease: LUXURY_EASE,
-      scrollTrigger: {
-        trigger: '.js-home-split-section',
-        start: 'top 80%',
-        once: true,
-      },
+      scrollTrigger: { trigger: '.js-home-split-section', start: 'top 80%', once: true },
     });
-
-    gsap.from('.js-home-split-img', {
-      clipPath: 'inset(0% 0% 100% 0%)',
-      scale: 1.05,
-      duration: 1.1,
-      ease: LUXURY_EXPO,
-      scrollTrigger: {
-        trigger: '.js-home-split-section',
-        start: 'top 80%',
-        once: true,
-      },
-    });
-
     gsap.from('.js-home-quote', {
-      y: 22,
+      y: 20,
       opacity: 0,
-      duration: 1,
+      duration: 0.9,
       ease: LUXURY_EASE,
-      scrollTrigger: {
-        trigger: '.js-home-quote-section',
-        start: 'top 82%',
-        once: true,
-      },
+      scrollTrigger: { trigger: '.js-home-quote-section', start: 'top 82%', once: true },
     });
   }, []);
-
-  const currentSlide = CAROUSEL_SLIDES[slideIdx];
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   return (
     <div ref={scopeRef} className="w-full overflow-hidden">
       {/* HERO */}
-      <section className="w-full bg-[#12110F] text-[#F2EDE4] pt-8 md:pt-12">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 pb-6 md:pb-8">
-          <h1 className="js-home-wordmark font-serif text-[clamp(3.6rem,11vw,9.5rem)] leading-[0.88] tracking-[0.02em] font-light text-[#F2EDE4]">
+      <section className="w-full bg-[#12110F] text-[#F2EDE4] pt-6 md:pt-12">
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 pb-5 md:pb-8">
+          <h1 className="js-home-wordmark font-serif text-[clamp(3.8rem,15vw,9.5rem)] leading-[0.88] tracking-[0.02em] font-light text-[#F2EDE4]">
             NOIRÉ
           </h1>
         </div>
 
-        <div className="relative w-full h-[62vh] md:h-[72vh] overflow-hidden">
+        <div className="relative w-full min-h-[72svh] md:h-[72vh] overflow-hidden">
           <img
             src={IMAGES.diningRoom}
             alt="NOIRÉ intimate candlelit dining room"
             decoding="async"
-            className="js-home-hero-img w-full h-full object-cover object-center"
+            className="js-home-hero-img absolute inset-0 w-full h-full object-cover object-center"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#12110F]/85 via-[#12110F]/25 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#12110F]/92 via-[#12110F]/45 to-transparent" />
 
-          <div className="absolute inset-x-0 bottom-0 max-w-[1440px] mx-auto px-6 md:px-12 pb-8 md:pb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <p className="js-home-hero-copy font-serif italic text-xl md:text-2xl text-[#F2EDE4]/95 max-w-md">
+          <div className="relative z-10 min-h-[72svh] md:h-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 pb-10 md:pb-14 pt-28 flex flex-col justify-end md:flex-row md:items-end md:justify-between gap-6">
+            <p className="js-home-hero-copy font-serif italic text-2xl sm:text-3xl text-[#F2EDE4] max-w-md leading-snug">
               An intimate expression of modern gastronomy.
             </p>
-            <div className="js-home-hero-copy flex flex-col items-start gap-4 max-w-xs">
-              <p className="font-sans text-[11px] leading-relaxed text-[#F2EDE4]/80">
+            <div className="js-home-hero-copy flex flex-col items-start gap-5 max-w-sm">
+              <p className="font-sans text-sm leading-relaxed text-[#F2EDE4]/90">
                 Twenty-four seats framed in dark marble and candlelight, serving a single seasonal
                 tasting menu Wednesday through Sunday.
               </p>
               <button
                 onClick={() => navigate('/reservations')}
-                className="bg-[#F2EDE4] text-[#12110F] px-7 py-3 font-sans text-[10px] tracking-[0.2em] uppercase hover:bg-white transition-colors"
+                className="w-full sm:w-auto bg-[#F2EDE4] text-[#12110F] px-8 py-4 font-sans text-xs tracking-[0.2em] uppercase hover:bg-white transition-colors min-h-[48px]"
               >
                 Reserve a Table
               </button>
@@ -576,24 +556,24 @@ function HomePage({ navigate }) {
       </section>
 
       {/* BEFORE YOUR EVENING */}
-      <section className="w-full bg-[#ECE7DD] text-[#161513] py-20 md:py-28 px-6 md:px-12">
+      <section className="w-full bg-[#ECE7DD] text-[#161513] py-16 md:py-28 px-5 sm:px-8 md:px-12">
         <div className="max-w-[1440px] mx-auto">
-          <div className="text-center max-w-xl mx-auto mb-14 md:mb-16">
-            <p className="font-sans text-[9px] tracking-[0.24em] uppercase text-[#7A746B] mb-3">
+          <div className="text-center max-w-xl mx-auto mb-12 md:mb-16">
+            <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#7A746B] mb-3">
               Before Your Visit
             </p>
-            <h2 className="font-serif text-4xl md:text-5xl leading-[1.08] font-normal mb-4">
+            <h2 className="font-serif text-4xl sm:text-5xl leading-[1.08] font-normal mb-4">
               What to know
               <br />
               before your evening
             </h2>
-            <p className="font-sans text-[11px] leading-relaxed text-[#5F5A52]">
+            <p className="font-sans text-sm leading-relaxed text-[#5F5A52]">
               To preserve the quiet cadence of the dining room, we share a few brief notes ahead of
               your arrival.
             </p>
           </div>
 
-          <div className="js-home-info-grid grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="js-home-info-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
                 title: 'Seasonal Tasting Only',
@@ -618,7 +598,7 @@ function HomePage({ navigate }) {
                 key={card.title}
                 className={`js-home-info-card group ${card.bg} text-[#F2EDE4] flex flex-col overflow-hidden`}
               >
-                <div className="h-60 overflow-hidden">
+                <div className="h-60 sm:h-64 overflow-hidden">
                   <img
                     src={card.image}
                     alt={card.title}
@@ -629,8 +609,8 @@ function HomePage({ navigate }) {
                 </div>
                 <div className="p-7 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-serif text-2xl mb-2">{card.title}</h3>
-                    <p className="font-sans text-[11px] leading-relaxed text-[#F2EDE4]/75">
+                    <h3 className="font-serif text-2xl sm:text-3xl mb-2">{card.title}</h3>
+                    <p className="font-sans text-sm leading-relaxed text-[#F2EDE4]/85">
                       {card.desc}
                     </p>
                   </div>
@@ -642,7 +622,7 @@ function HomePage({ navigate }) {
       </section>
 
       {/* SIGNATURE CAROUSEL */}
-      <section className="js-home-carousel-section relative w-full h-[70vh] min-h-[500px] overflow-hidden bg-[#12110F] text-[#F2EDE4]">
+      <section className="js-home-carousel-section relative w-full min-h-[520px] md:h-[70vh] overflow-hidden bg-[#12110F] text-[#F2EDE4]">
         <img
           key={currentSlide.title}
           src={currentSlide.image}
@@ -650,35 +630,39 @@ function HomePage({ navigate }) {
           decoding="async"
           className="js-home-parallax-img absolute inset-0 w-full h-[115%] -top-[7%] object-cover object-center"
         />
-        <div className="absolute inset-0 bg-[#12110F]/55" />
+        <div className="absolute inset-0 bg-[#12110F]/60" />
 
-        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 md:px-12 flex flex-col items-center justify-center text-center">
-          <p className="font-sans text-[9px] tracking-[0.24em] uppercase text-[#F2EDE4]/80 mb-3">
+        <div className="relative z-10 min-h-[520px] md:h-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 py-16 flex flex-col items-center justify-center text-center">
+          <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#F2EDE4]/85 mb-3">
             {currentSlide.eyebrow}
           </p>
-          <h2 className="font-serif text-5xl md:text-7xl font-light mb-4">
+          <h2 className="font-serif text-5xl sm:text-6xl md:text-7xl font-light mb-4">
             {currentSlide.title}
           </h2>
-          <p className="font-sans text-xs md:text-[13px] leading-relaxed text-[#F2EDE4]/85 max-w-md mb-8">
+          <p className="font-sans text-sm md:text-base leading-relaxed text-[#F2EDE4]/90 max-w-md mb-8">
             {currentSlide.description}
           </p>
           <button
             onClick={() => navigate('/menu')}
-            className="bg-[#F2EDE4] text-[#12110F] px-7 py-3 font-sans text-[10px] tracking-[0.2em] uppercase hover:bg-white transition-colors"
+            className="w-full sm:w-auto bg-[#F2EDE4] text-[#12110F] px-8 py-4 font-sans text-xs tracking-[0.2em] uppercase hover:bg-white transition-colors min-h-[48px]"
           >
             View Tasting Menu
           </button>
 
-          <div className="flex items-center gap-3 mt-10">
+          <div className="flex items-center gap-4 mt-10">
             {CAROUSEL_SLIDES.map((s, idx) => (
               <button
                 key={s.title}
                 onClick={() => setSlideIdx(idx)}
                 aria-label={`Show ${s.title}`}
-                className={`h-1.5 transition-all duration-300 ${
-                  idx === slideIdx ? 'w-8 bg-[#F2EDE4]' : 'w-2 bg-[#F2EDE4]/40 hover:bg-[#F2EDE4]/70'
-                }`}
-              />
+                className="py-3 px-1 focus:outline-none"
+              >
+                <span
+                  className={`block h-2 transition-all duration-300 ${
+                    idx === slideIdx ? 'w-10 bg-[#F2EDE4]' : 'w-3 bg-[#F2EDE4]/45 hover:bg-[#F2EDE4]/75'
+                  }`}
+                />
+              </button>
             ))}
           </div>
         </div>
@@ -686,32 +670,32 @@ function HomePage({ navigate }) {
 
       {/* OPEN HEARTH SPLIT */}
       <section className="js-home-split-section w-full grid grid-cols-1 lg:grid-cols-2 bg-[#ECE7DD] text-[#161513]">
-        <div className="js-home-split-left flex flex-col justify-center px-8 md:px-16 lg:px-24 py-20 lg:py-28">
-          <p className="font-sans text-[9px] tracking-[0.24em] uppercase text-[#7A746B] mb-4">
+        <div className="js-home-split-left flex flex-col justify-center px-6 sm:px-10 md:px-16 lg:px-24 py-16 lg:py-28">
+          <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#7A746B] mb-4">
             Experience · Le Salon Rouge
           </p>
-          <h2 className="font-serif text-4xl md:text-5xl leading-[1.08] mb-6">
+          <h2 className="font-serif text-4xl sm:text-5xl leading-[1.08] mb-5">
             An intimate table
             <br />
             by our open hearth
           </h2>
-          <p className="font-sans text-[10px] tracking-[0.16em] uppercase text-[#4E262B] mb-4">
+          <p className="font-sans text-xs tracking-[0.16em] uppercase text-[#4E262B] mb-4">
             6 to 10 Guests · Private Dining
           </p>
-          <p className="font-sans text-xs leading-relaxed text-[#5F5A52] max-w-md mb-8">
+          <p className="font-sans text-sm leading-relaxed text-[#5F5A52] max-w-md mb-8">
             Step behind heavy acoustic oak doors into our velvet-draped salon with a dedicated
             sommelier, custom calligraphy menus, and direct sightlines to the white-oak embers.
           </p>
           <div>
             <button
               onClick={() => navigate('/experience')}
-              className="bg-[#12110F] text-[#F2EDE4] px-7 py-3.5 font-sans text-[10px] tracking-[0.2em] uppercase hover:bg-[#2A2824] transition-colors"
+              className="w-full sm:w-auto bg-[#12110F] text-[#F2EDE4] px-8 py-4 font-sans text-xs tracking-[0.2em] uppercase hover:bg-[#2A2824] transition-colors min-h-[48px]"
             >
               Discover the Salon
             </button>
           </div>
         </div>
-        <div className="h-[420px] lg:h-auto min-h-[500px] overflow-hidden">
+        <div className="h-[380px] sm:h-[460px] lg:h-auto min-h-[460px] overflow-hidden">
           <img
             src={IMAGES.chefHearth}
             alt="Chef Julien Moreau at the open hearth"
@@ -723,9 +707,9 @@ function HomePage({ navigate }) {
       </section>
 
       {/* CHEF QUOTE */}
-      <section className="js-home-quote-section w-full bg-[#12110F] text-[#F2EDE4] py-24 md:py-32 px-6">
+      <section className="js-home-quote-section w-full bg-[#12110F] text-[#F2EDE4] py-20 md:py-32 px-6">
         <div className="js-home-quote max-w-2xl mx-auto text-center">
-          <div className="w-16 h-16 rounded-full overflow-hidden mx-auto mb-5 border border-white/20">
+          <div className="w-20 h-20 rounded-full overflow-hidden mx-auto mb-6 border border-white/20">
             <img
               src={IMAGES.chefPortrait}
               alt="Chef Julien Moreau"
@@ -734,14 +718,14 @@ function HomePage({ navigate }) {
               className="w-full h-full object-cover object-top grayscale"
             />
           </div>
-          <p className="font-sans text-[9px] tracking-[0.24em] uppercase text-[#9E988E] mb-6">
+          <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#9E988E] mb-6">
             A Note from the Kitchen
           </p>
-          <blockquote className="font-serif italic text-2xl md:text-4xl leading-[1.35] text-[#F2EDE4] mb-6">
+          <blockquote className="font-serif italic text-3xl md:text-4xl leading-[1.3] text-[#F2EDE4] mb-6">
             &ldquo;Cooking is not theatre for its own sake; it is a quiet dialogue between the
             season, the ember, and memory.&rdquo;
           </blockquote>
-          <p className="font-sans text-[10px] tracking-[0.18em] uppercase text-[#9E988E]">
+          <p className="font-sans text-xs tracking-[0.18em] uppercase text-[#9E988E]">
             Julien Moreau · Chef-Patron
           </p>
         </div>
@@ -749,7 +733,7 @@ function HomePage({ navigate }) {
 
       {/* RESERVATION SPLIT */}
       <section className="w-full grid grid-cols-1 lg:grid-cols-2">
-        <div className="h-[420px] lg:h-auto min-h-[520px] overflow-hidden bg-[#2E1518]">
+        <div className="h-[320px] sm:h-[420px] lg:h-auto min-h-[420px] overflow-hidden bg-[#2E1518]">
           <img
             src={IMAGES.menuBook}
             alt="NOIRÉ leather-bound tasting menu"
@@ -758,18 +742,18 @@ function HomePage({ navigate }) {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="bg-[#ECE7DD] text-[#161513] px-8 md:px-16 lg:px-20 py-20 flex flex-col justify-center">
-          <p className="font-sans text-[9px] tracking-[0.24em] uppercase text-[#7A746B] mb-2">
+        <div className="bg-[#ECE7DD] text-[#161513] px-6 sm:px-10 md:px-16 lg:px-20 py-16 md:py-20 flex flex-col justify-center">
+          <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#7A746B] mb-2">
             Reservations
           </p>
-          <h2 className="font-serif text-4xl mb-8">Your table awaits</h2>
+          <h2 className="font-serif text-4xl sm:text-5xl mb-8">Your table awaits</h2>
 
           {submitted ? (
             <div className="p-6 border border-[#161513]/20 bg-white/40 flex items-start gap-3">
-              <Check size={18} className="mt-0.5 text-[#4E262B]" />
+              <Check size={20} className="mt-0.5 text-[#4E262B] shrink-0" />
               <div>
-                <p className="font-serif text-xl mb-1">Request Received</p>
-                <p className="font-sans text-xs text-[#5F5A52]">
+                <p className="font-serif text-2xl mb-1">Request Received</p>
+                <p className="font-sans text-sm text-[#5F5A52]">
                   Our maître d&apos; will confirm your evening shortly via email.
                 </p>
               </div>
@@ -778,7 +762,7 @@ function HomePage({ navigate }) {
             <form onSubmit={handleSubmit} className="space-y-6 max-w-md">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div>
-                  <label className="block font-sans text-[9px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
+                  <label className="block font-sans text-[11px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
                     First Name
                   </label>
                   <input
@@ -786,11 +770,11 @@ function HomePage({ navigate }) {
                     value={formState.firstName}
                     onChange={(e) => setFormState({ ...formState, firstName: e.target.value })}
                     placeholder="Camille"
-                    className="w-full bg-transparent border-b border-[#161513]/25 py-2 text-xs focus:outline-none focus:border-[#161513]"
+                    className="w-full bg-transparent border-b border-[#161513]/30 py-3 text-base focus:outline-none focus:border-[#161513]"
                   />
                 </div>
                 <div>
-                  <label className="block font-sans text-[9px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
+                  <label className="block font-sans text-[11px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
                     Last Name
                   </label>
                   <input
@@ -798,23 +782,23 @@ function HomePage({ navigate }) {
                     value={formState.lastName}
                     onChange={(e) => setFormState({ ...formState, lastName: e.target.value })}
                     placeholder="Laurent"
-                    className="w-full bg-transparent border-b border-[#161513]/25 py-2 text-xs focus:outline-none focus:border-[#161513]"
+                    className="w-full bg-transparent border-b border-[#161513]/30 py-3 text-base focus:outline-none focus:border-[#161513]"
                   />
                 </div>
               </div>
               <div>
-                <label className="block font-sans text-[9px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
+                <label className="block font-sans text-[11px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
                   Phone Number
                 </label>
                 <input
                   value={formState.phone}
                   onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
                   placeholder="+33 6 12 34 56 78"
-                  className="w-full bg-transparent border-b border-[#161513]/25 py-2 text-xs focus:outline-none focus:border-[#161513]"
+                  className="w-full bg-transparent border-b border-[#161513]/30 py-3 text-base focus:outline-none focus:border-[#161513]"
                 />
               </div>
               <div>
-                <label className="block font-sans text-[9px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
+                <label className="block font-sans text-[11px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
                   Email
                 </label>
                 <input
@@ -823,12 +807,12 @@ function HomePage({ navigate }) {
                   value={formState.email}
                   onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                   placeholder="camille@domain.fr"
-                  className="w-full bg-transparent border-b border-[#161513]/25 py-2 text-xs focus:outline-none focus:border-[#161513]"
+                  className="w-full bg-transparent border-b border-[#161513]/30 py-3 text-base focus:outline-none focus:border-[#161513]"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full bg-[#12110F] text-[#F2EDE4] py-3.5 font-sans text-[10px] tracking-[0.2em] uppercase hover:bg-[#2A2824] transition-colors"
+                className="w-full bg-[#12110F] text-[#F2EDE4] py-4 font-sans text-xs tracking-[0.2em] uppercase hover:bg-[#2A2824] transition-colors min-h-[48px]"
               >
                 Request a Table
               </button>
@@ -845,17 +829,12 @@ function HomePage({ navigate }) {
 // ============================================================================
 function PhilosophyPage({ navigate }) {
   const scopeRef = useEditorialGSAP((scope, { gsap }) => {
-    gsap.from('.js-phil-hero-text', {
-      y: 26,
+    gsap.from('.js-phil-hero', {
+      y: 24,
       opacity: 0,
-      duration: 0.95,
+      duration: 0.9,
       stagger: 0.1,
       ease: LUXURY_EASE,
-    });
-    gsap.from('.js-phil-hero-img', {
-      clipPath: 'inset(100% 0% 0% 0%)',
-      duration: 1.15,
-      ease: LUXURY_EXPO,
     });
     gsap.from('.js-phil-discipline', {
       y: 24,
@@ -865,88 +844,84 @@ function PhilosophyPage({ navigate }) {
       ease: LUXURY_EASE,
       scrollTrigger: { trigger: '.js-phil-disciplines', start: 'top 82%', once: true },
     });
-    gsap.from('.js-phil-ledger-row', {
-      y: 18,
-      opacity: 0,
-      duration: 0.75,
-      stagger: 0.1,
-      ease: LUXURY_EASE,
-      scrollTrigger: { trigger: '.js-phil-ledger', start: 'top 82%', once: true },
-    });
   }, []);
 
   return (
-    <div ref={scopeRef} className="w-full">
+    <div ref={scopeRef} className="w-full overflow-hidden">
       {/* HERO */}
-      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-20 md:py-28 px-6 md:px-12">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-16 md:py-24 px-5 sm:px-8 md:px-12">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p className="js-phil-hero-text font-sans text-[10px] tracking-[0.22em] uppercase text-[#C9A96E]">
+            <p className="js-phil-hero font-sans text-[11px] tracking-[0.22em] uppercase text-[#C9A96E]">
               Our Philosophy
             </p>
-            <h1 className="js-phil-hero-text font-serif text-5xl md:text-6xl leading-[1.06] font-light">
+            <h1 className="js-phil-hero font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.06] font-light">
               Fire, fermentation, and the patience of winter.
             </h1>
-            <p className="js-phil-hero-text font-sans text-xs md:text-[13px] leading-relaxed text-[#9E988E] max-w-md">
+            <p className="js-phil-hero font-sans text-sm leading-relaxed text-[#9E988E] max-w-lg">
               At NOIRÉ, luxury is measured not in excess, but in restraint—letting a single wild
               mushroom, a cold-water crustacean, or a drop of aged vinegar speak without
               distraction.
             </p>
           </div>
-          <div className="lg:col-span-6 h-[420px] md:h-[560px] overflow-hidden">
+          <div className="lg:col-span-6 aspect-[4/3] lg:aspect-[5/6] max-h-[600px] overflow-hidden bg-[#1D1C19]">
             <img
               src={IMAGES.chefHearth}
-              alt="Chef preparing dishes by the hearth"
-              className="js-phil-hero-img w-full h-full object-cover"
+              alt="Chef Julien Moreau over the hearth"
+              className="w-full h-full object-cover object-top"
             />
           </div>
         </div>
       </section>
 
       {/* MANIFESTO */}
-      <section className="w-full bg-[#ECE7DD] text-[#161513] py-24 px-6 md:px-12">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-4 space-y-6">
-            <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#7A746B]">
+      <section className="w-full bg-[#ECE7DD] text-[#161513] py-16 md:py-24 px-5 sm:px-8 md:px-12">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="lg:col-span-5">
+            <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#7A746B] mb-3">
               Manifesto · 2026
             </p>
-            <h2 className="font-serif text-4xl leading-[1.12]">
+            <h2 className="font-serif text-4xl sm:text-5xl leading-[1.08] mb-8">
               A kitchen governed by the lunar harvest
             </h2>
-            <div className="flex items-center gap-4 pt-2">
+            <div className="flex items-center gap-4">
               <img
                 src={IMAGES.chefPortrait}
                 alt="Julien Moreau"
-                className="w-12 h-12 rounded-full object-cover grayscale"
+                className="w-14 h-14 rounded-full object-cover object-top grayscale border border-[#161513]/15"
               />
               <div>
-                <p className="font-serif text-lg leading-tight">Julien Moreau</p>
-                <p className="font-sans text-[10px] text-[#7A746B]">Chef-Patron &amp; Founder</p>
+                <p className="font-serif text-xl">Julien Moreau</p>
+                <p className="font-sans text-[11px] tracking-[0.16em] uppercase text-[#7A746B]">
+                  Chef-Patron &amp; Founder
+                </p>
               </div>
             </div>
           </div>
-          <div className="lg:col-span-4 font-sans text-xs leading-[1.85] text-[#4C4841]">
-            When we opened NOIRÉ on Rue de l&apos;Université, we stripped away the conventional
-            choreography of fine dining. There is no trolley, no tableside spectacle for its own
-            sake. Instead, our dining room is lit almost exclusively by beeswax and low brass lamps,
-            drawing the eye inward to the plate.
-          </div>
-          <div className="lg:col-span-4 font-sans text-xs leading-[1.85] text-[#4C4841]">
-            Every morning begins with deliveries from seven smallholders across Brittany, the Jura,
-            and Périgord. We cure our own garums in stoneware amphorae for fourteen months, and cook
-            almost exclusively over seasoned white oak and birch embers.
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-8 font-sans text-sm leading-relaxed text-[#5F5A52]">
+            <p>
+              When we opened NOIRÉ on Rue de l&apos;Université, we stripped away the conventional
+              choreography of fine dining. There is no trolley, no tableside spectacle for its own
+              sake. Instead, our dining room is lit almost exclusively by beeswax and low brass
+              lamps, drawing the eye inward to the plate.
+            </p>
+            <p>
+              Every morning begins with deliveries from seven smallholders across Brittany, the
+              Jura, and Périgord. We cure our own garums in stoneware amphorae for fourteen months,
+              and cook almost exclusively over seasoned white oak and birch embers.
+            </p>
           </div>
         </div>
       </section>
 
       {/* THREE DISCIPLINES */}
-      <section className="js-phil-disciplines w-full bg-[#4E262B] text-[#F2EDE4] py-20 px-6 md:px-12">
+      <section className="js-phil-disciplines w-full bg-[#4E262B] text-[#F2EDE4] py-16 md:py-24 px-5 sm:px-8 md:px-12">
         <div className="max-w-[1440px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-white/15 mb-12">
-            <h2 className="font-serif text-3xl md:text-4xl font-light">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-white/15 mb-12">
+            <h2 className="font-serif text-3xl sm:text-4xl font-light">
               Three disciplines of the house
             </h2>
-            <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#F2EDE4]/70">
+            <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-[#F2EDE4]/70">
               Terroir · Ember · Cellar
             </p>
           </div>
@@ -967,11 +942,13 @@ function PhilosophyPage({ navigate }) {
                 title: 'Living Vintages',
                 desc: 'Four thousand bottles of biodynamic Burgundy, grower Champagne, and oxidative Jura whites curated by Sommelier Clara Vance.',
               },
-            ].map((d) => (
-              <div key={d.num} className="js-phil-discipline space-y-3">
-                <p className="font-sans text-[9px] tracking-[0.2em] text-[#F2EDE4]/65">{d.num}</p>
-                <h3 className="font-serif text-2xl">{d.title}</h3>
-                <p className="font-sans text-xs leading-relaxed text-[#F2EDE4]/80">{d.desc}</p>
+            ].map((item) => (
+              <div key={item.num} className="js-phil-discipline space-y-3">
+                <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-[#C9A96E]">
+                  {item.num}
+                </p>
+                <h3 className="font-serif text-2xl sm:text-3xl">{item.title}</h3>
+                <p className="font-sans text-sm leading-relaxed text-[#F2EDE4]/85">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -979,53 +956,56 @@ function PhilosophyPage({ navigate }) {
       </section>
 
       {/* PRODUCERS LEDGER */}
-      <section className="js-phil-ledger w-full bg-[#12110F] text-[#F2EDE4] py-24 px-6 md:px-12">
+      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-16 md:py-24 px-5 sm:px-8 md:px-12">
         <div className="max-w-[1440px] mx-auto">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
             <div>
-              <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#C9A96E] mb-2">
+              <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#9E988E] mb-2">
                 Winter Ledger
               </p>
-              <h2 className="font-serif text-3xl md:text-4xl font-light">
+              <h2 className="font-serif text-3xl sm:text-4xl font-light">
                 Our Producers &amp; Harvest Windows
               </h2>
             </div>
             <button
               onClick={() => navigate('/menu')}
-              className="font-sans text-[10px] tracking-[0.2em] uppercase text-[#C9A96E] border-b border-[#C9A96E]/50 pb-1 hover:text-[#F2EDE4] transition-colors self-start"
+              className="font-sans text-[11px] tracking-[0.2em] uppercase text-[#C9A96E] border-b border-[#C9A96E]/50 pb-1 self-start sm:self-auto hover:text-[#F2EDE4] transition-colors"
             >
-              See how they appear on the menu
+              See How They Appear on the Menu
             </button>
           </div>
-          <div className="divide-y divide-white/10 border-t border-b border-white/10">
+          <div className="divide-y divide-white/[0.12] border-t border-b border-white/[0.12]">
             {[
               {
-                window: 'NOV – FEB',
+                season: 'NOV – FEB',
                 name: 'Tuber Melanosporum',
-                note: 'Foraged by the Delmas family in Lalbenque, Quercy; brushed in cold spring water and shaved warm.',
+                detail:
+                  'Foraged by the Delmas family in Lalbenque, Quercy; brushed in cold spring water and shaved warm.',
               },
               {
-                window: 'YEAR-ROUND',
+                season: 'YEAR-ROUND',
                 name: 'Homard Bleu de Bretagne',
-                note: 'Small-boat creel-caught off Audierne, rested in seaweed ice and glazed over birch embers.',
+                detail:
+                  'Small-boat creel-caught off Audierne, rested in seaweed ice and glazed over birch embers.',
               },
               {
-                window: '36 MONTHS',
+                season: '36 MONTHS',
                 name: "Comté d'Alpage",
-                note: 'Summer-pasture raw milk wheels aged in the Fort Saint-Antoine cellars of the Jura.',
+                detail:
+                  'Summer-pasture raw milk wheels aged in the Fort Saint-Antoine cellars of the Jura.',
               },
             ].map((row) => (
               <div
                 key={row.name}
-                className="js-phil-ledger-row grid grid-cols-1 md:grid-cols-12 gap-4 py-7 items-baseline"
+                className="py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-baseline"
               >
-                <span className="md:col-span-2 font-sans text-[10px] tracking-[0.18em] text-[#9E988E]">
-                  {row.window}
-                </span>
-                <span className="md:col-span-4 font-serif text-2xl">{row.name}</span>
-                <span className="md:col-span-6 font-sans text-xs text-[#9E988E] leading-relaxed">
-                  {row.note}
-                </span>
+                <p className="md:col-span-2 font-sans text-[11px] tracking-[0.18em] uppercase text-[#9E988E]">
+                  {row.season}
+                </p>
+                <h3 className="md:col-span-4 font-serif text-2xl sm:text-3xl">{row.name}</h3>
+                <p className="md:col-span-6 font-sans text-sm leading-relaxed text-[#9E988E]">
+                  {row.detail}
+                </p>
               </div>
             ))}
           </div>
@@ -1041,77 +1021,43 @@ function PhilosophyPage({ navigate }) {
 function MenuPage({ navigate }) {
   const tabs = Object.keys(MENU_DATA);
   const [activeTab, setActiveTab] = useState(tabs[0]);
-  const listRef = useRef(null);
+  const items = MENU_DATA[activeTab];
 
-  const scopeRef = useEditorialGSAP(() => {
-    // subtle initial entrance handled per tab switch below
-  }, []);
-
-  useLayoutEffect(() => {
-    if (!listRef.current) return;
-    let cancelled = false;
-    let mm = null;
-    let ctx = null;
-
-    loadGSAP().then((lib) => {
-      if (cancelled || !lib || !listRef.current) return;
-      const { gsap } = lib;
-      mm = gsap.matchMedia();
-      ctx = gsap.context(() => {
-        mm.add('(prefers-reduced-motion: no-preference)', () => {
-          gsap.fromTo(
-            '.js-menu-row',
-            { opacity: 0, y: 12 },
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.45,
-              stagger: 0.05,
-              ease: LUXURY_EASE,
-              clearProps: 'transform,opacity',
-            }
-          );
-        });
-      }, listRef);
-    });
-
-    return () => {
-      cancelled = true;
-      if (mm) mm.revert();
-      if (ctx) ctx.revert();
-    };
-  }, [activeTab]);
+  const scopeRef = useEditorialGSAP(() => {}, [activeTab]);
 
   return (
-    <div ref={scopeRef} className="w-full">
-      {/* HEADER */}
-      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-20 px-6 md:px-12">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
-          <div className="lg:col-span-7 space-y-4">
-            <p className="font-sans text-[10px] tracking-[0.22em] uppercase text-[#C9A96E]">
+    <div ref={scopeRef} className="w-full overflow-hidden">
+      {/* HEADER & TABS */}
+      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-16 md:py-20 px-5 sm:px-8 md:px-12">
+        <div className="max-w-[1440px] mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+          <div className="max-w-xl">
+            <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#C9A96E] mb-3">
               Winter Edition · 2026
             </p>
-            <h1 className="font-serif text-5xl md:text-6xl font-light">Menu Dégustation</h1>
-            <p className="font-sans text-xs md:text-[13px] leading-relaxed text-[#9E988E] max-w-lg">
-              Nine courses composed around coastal shellfish, aged mountain cheeses, wild game,
-              and winter truffles. Served Wednesday to Sunday.
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-light mb-4">
+              Menu Dégustation
+            </h1>
+            <p className="font-sans text-sm leading-relaxed text-[#9E988E] mb-6">
+              Nine courses composed around coastal shellfish, aged mountain cheeses, wild game, and
+              winter truffles. Served Wednesday to Sunday.
             </p>
-            <p className="font-sans text-[11px] tracking-[0.06em] pt-2">
+            <div className="flex flex-wrap gap-6 font-sans text-xs tracking-[0.16em] uppercase">
               <span className="text-[#F2EDE4]">Tasting Menu · €245</span>
-              <span className="text-[#9E988E] ml-4">Cellar Pairing · €155</span>
-            </p>
+              <span className="text-[#C9A96E]">Cellar Pairing · €155</span>
+            </div>
           </div>
-          <div className="lg:col-span-5 flex flex-wrap gap-2 lg:justify-end">
+
+          <div className="flex flex-wrap gap-2">
             {tabs.map((tab) => {
               const isActive = tab === activeTab;
               return (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-5 py-2.5 font-sans text-[10px] tracking-[0.18em] uppercase border transition-colors ${
+                  className={`px-5 py-3.5 font-sans text-[11px] tracking-[0.18em] uppercase border transition-colors min-h-[44px] ${
                     isActive
                       ? 'bg-[#F2EDE4] text-[#12110F] border-[#F2EDE4]'
-                      : 'bg-transparent text-[#9E988E] border-white/15 hover:text-[#F2EDE4] hover:border-white/40'
+                      : 'bg-transparent text-[#9E988E] border-white/15 hover:text-[#F2EDE4]'
                   }`}
                 >
                   {tab}
@@ -1122,36 +1068,34 @@ function MenuPage({ navigate }) {
         </div>
       </section>
 
-      {/* MENU LIST */}
-      <section className="w-full bg-[#ECE7DD] text-[#161513] py-20 px-6 md:px-12">
+      {/* DISH LIST */}
+      <section className="w-full bg-[#ECE7DD] text-[#161513] py-16 md:py-24 px-5 sm:px-8 md:px-12">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-4 space-y-4">
-            <div className="aspect-[4/3] overflow-hidden">
+            <div className="aspect-[4/3] overflow-hidden bg-[#2E1518]">
               <img
                 src={IMAGES.menuBook}
-                alt="Seasonal tasting menu"
+                alt="NOIRÉ printed tasting menu"
                 className="w-full h-full object-cover"
               />
             </div>
-            <p className="font-sans text-[11px] leading-relaxed text-[#5F5A52]">
+            <p className="font-sans text-xs leading-relaxed text-[#5F5A52]">
               Our tasting menu evolves weekly with the boats in Audierne and the truffle markets of
               Quercy.
             </p>
           </div>
-          <div ref={listRef} className="lg:col-span-8 divide-y divide-[#161513]/15 border-t border-b border-[#161513]/15">
-            {MENU_DATA[activeTab].map((item) => (
+          <div className="lg:col-span-8 divide-y divide-[#161513]/15 border-t border-b border-[#161513]/15">
+            {items.map((item) => (
               <div
-                key={item.num}
-                className="js-menu-row group grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-7 items-baseline transition-colors hover:bg-black/[0.02] px-2"
+                key={item.num + item.title}
+                className="py-7 grid grid-cols-12 gap-4 items-baseline hover:bg-black/[0.02] transition-colors px-2"
               >
-                <span className="sm:col-span-2 font-sans text-[10px] tracking-[0.18em] text-[#7A746B]">
+                <span className="col-span-2 sm:col-span-1 font-sans text-xs tracking-[0.16em] text-[#7A746B]">
                   {item.num}
                 </span>
-                <div className="sm:col-span-10">
-                  <h3 className="font-serif text-2xl md:text-[26px] mb-1 group-hover:translate-x-1 transition-transform duration-300">
-                    {item.title}
-                  </h3>
-                  <p className="font-sans text-xs text-[#5F5A52]">{item.desc}</p>
+                <div className="col-span-10 sm:col-span-11">
+                  <h3 className="font-serif text-2xl sm:text-3xl mb-1">{item.title}</h3>
+                  <p className="font-sans text-sm text-[#5F5A52]">{item.desc}</p>
                 </div>
               </div>
             ))}
@@ -1160,59 +1104,64 @@ function MenuPage({ navigate }) {
       </section>
 
       {/* SIGNATURES */}
-      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-20 px-6 md:px-12">
+      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-16 md:py-24 px-5 sm:px-8 md:px-12">
         <div className="max-w-[1440px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
             <div>
-              <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#C9A96E] mb-2">
+              <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#9E988E] mb-2">
                 The Selection
               </p>
-              <h2 className="font-serif text-3xl md:text-4xl font-light">
+              <h2 className="font-serif text-3xl sm:text-4xl font-light">
                 Signatures of the Season
               </h2>
             </div>
             <button
               onClick={() => navigate('/reservations')}
-              className="bg-[#F2EDE4] text-[#12110F] px-6 py-3 font-sans text-[10px] tracking-[0.2em] uppercase hover:bg-white transition-colors self-start"
+              className="w-full sm:w-auto bg-[#F2EDE4] text-[#12110F] px-8 py-4 font-sans text-xs tracking-[0.2em] uppercase hover:bg-white transition-colors min-h-[48px]"
             >
               Reserve a Table
             </button>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
                 num: '03',
                 title: 'Truffle Reverie',
                 desc: 'Aged Comté agnolotti, winter truffle, bone-marrow jus.',
-                img: IMAGES.trufflePasta,
+                image: IMAGES.trufflePasta,
               },
               {
                 num: '04',
                 title: 'Glazed Sweetbread',
                 desc: 'Brioche-crusted ris de veau, wild violet, vin jaune foam.',
-                img: IMAGES.glazedSweetbread,
+                image: IMAGES.glazedSweetbread,
               },
               {
                 num: '09',
                 title: "L'Heure Bleue",
                 desc: 'Aged Armagnac, smoked pear essence, roasted chicory.',
-                img: IMAGES.cocktailSmoke,
+                image: IMAGES.cocktailSmoke,
               },
             ].map((sig) => (
-              <div key={sig.num} className="group bg-[#191815] border border-white/[0.08] overflow-hidden">
+              <div
+                key={sig.num}
+                className="group bg-[#191815] border border-white/[0.08] overflow-hidden"
+              >
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
-                    src={sig.img}
+                    src={sig.image}
                     alt={sig.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-6">
-                  <div className="flex items-baseline justify-between mb-2">
+                  <div className="flex items-baseline justify-between gap-4 mb-2">
                     <h3 className="font-serif text-2xl">{sig.title}</h3>
-                    <span className="font-sans text-[10px] text-[#9E988E]">{sig.num}</span>
+                    <span className="font-sans text-xs text-[#9E988E]">{sig.num}</span>
                   </div>
-                  <p className="font-sans text-xs text-[#9E988E]">{sig.desc}</p>
+                  <p className="font-sans text-sm text-[#9E988E]">{sig.desc}</p>
                 </div>
               </div>
             ))}
@@ -1227,47 +1176,28 @@ function MenuPage({ navigate }) {
 // PAGE 4: THE EXPERIENCE
 // ============================================================================
 function ExperiencePage({ navigate }) {
-  const scopeRef = useEditorialGSAP((scope, { gsap }) => {
-    gsap.to('.js-exp-hero-img', {
-      yPercent: 12,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: '.js-exp-hero',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: 0.6,
-      },
-    });
-    gsap.from('.js-exp-act', {
-      y: 22,
-      opacity: 0,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: LUXURY_EASE,
-      scrollTrigger: { trigger: '.js-exp-acts', start: 'top 82%', once: true },
-    });
-  }, []);
+  const scopeRef = useEditorialGSAP(() => {}, []);
 
   return (
-    <div ref={scopeRef} className="w-full">
+    <div ref={scopeRef} className="w-full overflow-hidden">
       {/* HERO */}
-      <section className="js-exp-hero relative w-full h-[68vh] min-h-[460px] overflow-hidden bg-[#12110F] text-[#F2EDE4]">
+      <section className="relative w-full min-h-[60svh] md:h-[68vh] overflow-hidden bg-[#12110F] text-[#F2EDE4]">
         <img
           src={IMAGES.experienceHero}
-          alt="NOIRÉ dining room atmosphere"
-          className="js-exp-hero-img absolute inset-0 w-full h-[115%] -top-[5%] object-cover"
+          alt="NOIRÉ evening dining room"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#12110F]/90 via-[#12110F]/45 to-transparent" />
-        <div className="relative z-10 h-full max-w-[1440px] mx-auto px-6 md:px-12 pb-14 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <p className="font-sans text-[10px] tracking-[0.22em] uppercase text-[#C9A96E] mb-3">
+        <div className="absolute inset-0 bg-gradient-to-t from-[#12110F]/92 via-[#12110F]/55 to-transparent" />
+        <div className="relative z-10 min-h-[60svh] md:h-full max-w-[1440px] mx-auto px-5 sm:px-8 md:px-12 pb-12 pt-28 flex flex-col justify-end lg:flex-row lg:items-end lg:justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#C9A96E] mb-3">
               The Experience
             </p>
-            <h1 className="font-serif text-4xl md:text-6xl font-light max-w-2xl leading-[1.08]">
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl leading-[1.05] font-light">
               An invisible orchestration of light, sound, and hearth.
             </h1>
           </div>
-          <p className="font-sans text-xs leading-relaxed text-[#F2EDE4]/80 max-w-xs">
+          <p className="font-sans text-sm leading-relaxed text-[#F2EDE4]/85 max-w-sm">
             Designed in veined Noir Saint-Laurent marble, smoked oak, and heavy burgundy velvet,
             NOIRÉ seats twenty-four guests in deliberate stillness.
           </p>
@@ -1275,14 +1205,16 @@ function ExperiencePage({ navigate }) {
       </section>
 
       {/* FOUR ACTS */}
-      <section className="js-exp-acts w-full bg-[#ECE7DD] text-[#161513] py-24 px-6 md:px-12">
+      <section className="w-full bg-[#ECE7DD] text-[#161513] py-16 md:py-24 px-5 sm:px-8 md:px-12">
         <div className="max-w-[1440px] mx-auto">
-          <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#7A746B] mb-2">
-            Cadence of the Evening
-          </p>
-          <h2 className="font-serif text-4xl mb-14 max-w-md leading-[1.12]">
-            Four acts from threshold to digestif
-          </h2>
+          <div className="max-w-xl mb-12">
+            <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#7A746B] mb-2">
+              Cadence of the Evening
+            </p>
+            <h2 className="font-serif text-4xl sm:text-5xl leading-[1.08]">
+              Four acts from threshold to digestif
+            </h2>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-t border-[#161513]/15 pt-10">
             {[
               {
@@ -1306,10 +1238,10 @@ function ExperiencePage({ navigate }) {
                 desc: 'Single-estate dark chocolate, tisanes, and old Armagnac served unhurriedly until midnight.',
               },
             ].map((act) => (
-              <div key={act.time} className="js-exp-act space-y-2">
-                <p className="font-sans text-[10px] tracking-[0.18em] text-[#7A746B]">{act.time}</p>
+              <div key={act.time} className="space-y-2.5">
+                <p className="font-sans text-xs tracking-[0.18em] text-[#4E262B]">{act.time}</p>
                 <h3 className="font-serif text-2xl">{act.title}</h3>
-                <p className="font-sans text-xs leading-relaxed text-[#5F5A52]">{act.desc}</p>
+                <p className="font-sans text-sm leading-relaxed text-[#5F5A52]">{act.desc}</p>
               </div>
             ))}
           </div>
@@ -1318,28 +1250,30 @@ function ExperiencePage({ navigate }) {
 
       {/* PRIVATE DINING SPLIT */}
       <section className="w-full grid grid-cols-1 lg:grid-cols-2">
-        <div className="h-[420px] lg:h-auto min-h-[500px] overflow-hidden">
+        <div className="h-[340px] sm:h-[440px] lg:h-auto min-h-[440px] overflow-hidden bg-[#12110F]">
           <img
             src={IMAGES.privateDining}
             alt="Le Salon Rouge private dining room"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="bg-[#4E262B] text-[#F2EDE4] px-8 md:px-16 lg:px-24 py-20 flex flex-col justify-center">
-          <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#F2EDE4]/70 mb-3">
+        <div className="bg-[#4E262B] text-[#F2EDE4] px-6 sm:px-10 md:px-16 lg:px-20 py-16 lg:py-24 flex flex-col justify-center">
+          <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#C9A96E] mb-3">
             Private Dining · Le Salon Rouge
           </p>
-          <h2 className="font-serif text-4xl md:text-5xl font-light mb-6 leading-[1.1]">
+          <h2 className="font-serif text-4xl sm:text-5xl leading-[1.08] mb-5">
             Intimate gatherings for six to ten guests
           </h2>
-          <p className="font-sans text-xs leading-relaxed text-[#F2EDE4]/80 max-w-md mb-8">
+          <p className="font-sans text-sm leading-relaxed text-[#F2EDE4]/85 max-w-md mb-8">
             Enclosed behind acoustic oak doors, Le Salon Rouge offers a dedicated sommelier, custom
             calligraphy menus, and direct sightlines to Chef Moreau&apos;s hearth.
           </p>
           <div>
             <button
               onClick={() => navigate('/reservations', { partySize: 'PRIVATE SALON' })}
-              className="bg-[#F2EDE4] text-[#12110F] px-7 py-3.5 font-sans text-[10px] tracking-[0.2em] uppercase hover:bg-white transition-colors"
+              className="w-full sm:w-auto bg-[#F2EDE4] text-[#12110F] px-8 py-4 font-sans text-xs tracking-[0.2em] uppercase hover:bg-white transition-colors min-h-[48px]"
             >
               Inquire for Private Salon
             </button>
@@ -1347,14 +1281,14 @@ function ExperiencePage({ navigate }) {
         </div>
       </section>
 
-      {/* PRESS REFLECTIONS */}
-      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-24 px-6 md:px-12">
+      {/* REFLECTIONS */}
+      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-16 md:py-24 px-5 sm:px-8 md:px-12">
         <div className="max-w-[1440px] mx-auto">
-          <div className="text-center mb-14">
-            <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#C9A96E] mb-2">
+          <div className="text-center max-w-lg mx-auto mb-12">
+            <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#9E988E] mb-2">
               Voices of the Evening
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl font-light">
+            <h2 className="font-serif text-3xl sm:text-4xl font-light">
               Reflections from the dining room
             </h2>
           </div>
@@ -1362,30 +1296,35 @@ function ExperiencePage({ navigate }) {
             {[
               {
                 quote:
-                  '“The ambient candlelight and unhurried pacing make NOIRÉ feel less like a restaurant and more like an evening in a private collector’s salon.”',
+                  '"The ambient candlelight and unhurried pacing make NOIRÉ feel less like a restaurant and more like an evening in a private collector\'s salon."',
                 author: 'Hélène Vasseur',
                 pub: 'Le Figaro Gastronomie',
               },
               {
                 quote:
-                  '“Truffle Reverie alone justifies a journey to the Left Bank. Pure, hushed, architectural precision on every plate.”',
+                  '"Truffle Reverie alone justifies a journey to the Left Bank. Pure, hushed, architectural precision on every plate."',
                 author: 'Marcus Thorne',
                 pub: 'Architectural Digest',
               },
               {
                 quote:
-                  '“Clara Vance’s Jura and Côte-Rôtie pairings reveal nuances in Moreau’s ember cookery that linger for days.”',
+                  '"Clara Vance\'s Jura and Côte-Rôtie pairings reveal nuances in Moreau\'s ember cookery that linger for days."',
                 author: 'Dr. Claire Beaumont',
                 pub: 'Revue du Vin de France',
               },
             ].map((item) => (
-              <div key={item.author} className="bg-[#191815] border border-white/[0.08] p-8 flex flex-col justify-between">
-                <p className="font-sans text-xs leading-relaxed text-[#F2EDE4]/85 mb-8">
+              <div
+                key={item.author}
+                className="bg-[#191815] border border-white/[0.08] p-8 flex flex-col justify-between gap-6"
+              >
+                <p className="font-serif italic text-xl leading-relaxed text-[#F2EDE4]/90">
                   {item.quote}
                 </p>
                 <div>
-                  <p className="font-serif text-lg">{item.author}</p>
-                  <p className="font-sans text-[10px] text-[#9E988E]">{item.pub}</p>
+                  <p className="font-sans text-xs tracking-[0.16em] uppercase text-[#F2EDE4]">
+                    {item.author}
+                  </p>
+                  <p className="font-sans text-xs text-[#9E988E]">{item.pub}</p>
                 </div>
               </div>
             ))}
@@ -1410,54 +1349,48 @@ function JournalPage() {
       ? JOURNAL_NOTES
       : JOURNAL_NOTES.filter((n) => n.category === activeFilter);
 
-  const scopeRef = useEditorialGSAP((scope, { gsap }) => {
-    gsap.from('.js-journal-featured-img', {
-      clipPath: 'inset(0% 100% 0% 0%)',
-      duration: 1.15,
-      ease: LUXURY_EXPO,
-    });
-  }, []);
+  const scopeRef = useEditorialGSAP(() => {}, [activeFilter]);
 
   return (
-    <div ref={scopeRef} className="w-full">
-      {/* HEADER & FEATURED ESSAY */}
-      <section className="w-full bg-[#ECE7DD] text-[#161513] py-16 md:py-24 px-6 md:px-12">
+    <div ref={scopeRef} className="w-full overflow-hidden">
+      {/* HEADER + FEATURED ESSAY */}
+      <section className="w-full bg-[#ECE7DD] text-[#161513] py-16 md:py-20 px-5 sm:px-8 md:px-12">
         <div className="max-w-[1440px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-8 border-b border-[#161513]/15 mb-12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-[#161513]/15 mb-12">
             <div>
-              <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#7A746B] mb-2">
+              <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#7A746B] mb-2">
                 NOIRÉ Journal · Issue IV
               </p>
-              <h1 className="font-serif text-4xl md:text-6xl font-light">
+              <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-normal">
                 Dispatches from Kitchen &amp; Cellar
               </h1>
             </div>
-            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-[#7A746B]">
+            <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-[#7A746B]">
               Winter 2026
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 aspect-[16/10] overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-7 aspect-[16/10] overflow-hidden bg-[#12110F]">
               <img
                 src={IMAGES.blackTruffles}
-                alt="Winter truffle harvest"
-                className="js-journal-featured-img w-full h-full object-cover"
+                alt="Winter black truffles from Lalbenque"
+                className="w-full h-full object-cover"
               />
             </div>
-            <div className="lg:col-span-5 space-y-4">
-              <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#7A746B]">
+            <div className="lg:col-span-5 space-y-5">
+              <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-[#4E262B]">
                 Featured Essay · Kitchen
               </p>
-              <h2 className="font-serif text-4xl md:text-5xl leading-[1.08]">
+              <h2 className="font-serif text-4xl sm:text-5xl leading-[1.08]">
                 Notes on Winter Truffle &amp; Birch Ash
               </h2>
-              <p className="font-sans text-xs leading-relaxed text-[#5F5A52]">
+              <p className="font-sans text-sm leading-relaxed text-[#5F5A52]">
                 Why Lalbenque&apos;s late-January harvest demands minimal heat, cold-aged butter,
                 and a broth reduced over three quiet days.
               </p>
-              <p className="font-sans text-[10px] tracking-[0.16em] uppercase text-[#7A746B] pt-2">
-                6 Min Read · By Julien Moreau
+              <p className="font-sans text-[11px] tracking-[0.18em] uppercase text-[#7A746B] pt-2">
+                6 min read · By Julien Moreau
               </p>
             </div>
           </div>
@@ -1465,24 +1398,27 @@ function JournalPage() {
       </section>
 
       {/* RECENT NOTES */}
-      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-20 px-6 md:px-12">
+      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-16 md:py-20 px-5 sm:px-8 md:px-12">
         <div className="max-w-[1440px] mx-auto">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-12">
-            <h2 className="font-serif text-3xl font-light">Recent Notes</h2>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-12">
+            <h2 className="font-serif text-3xl md:text-4xl font-light">Recent Notes</h2>
             <div className="flex flex-wrap gap-2">
-              {filters.map((f) => (
-                <button
-                  key={f}
-                  onClick={() => setActiveFilter(f)}
-                  className={`px-4 py-2 font-sans text-[9px] tracking-[0.18em] uppercase border transition-colors ${
-                    activeFilter === f
-                      ? 'bg-[#F2EDE4] text-[#12110F] border-[#F2EDE4]'
-                      : 'border-white/15 text-[#9E988E] hover:text-[#F2EDE4]'
-                  }`}
-                >
-                  {f}
-                </button>
-              ))}
+              {filters.map((f) => {
+                const isActive = f === activeFilter;
+                return (
+                  <button
+                    key={f}
+                    onClick={() => setActiveFilter(f)}
+                    className={`px-4 py-2.5 font-sans text-[11px] tracking-[0.18em] uppercase border transition-colors min-h-[44px] ${
+                      isActive
+                        ? 'bg-[#F2EDE4] text-[#12110F] border-[#F2EDE4]'
+                        : 'bg-transparent text-[#9E988E] border-white/15 hover:text-[#F2EDE4]'
+                    }`}
+                  >
+                    {f}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -1490,29 +1426,31 @@ function JournalPage() {
             {filteredNotes.map((note) => (
               <article
                 key={note.id}
-                className="group bg-[#191815] border border-white/[0.08] flex flex-col justify-between overflow-hidden"
+                className="group bg-[#191815] border border-white/[0.08] overflow-hidden flex flex-col"
               >
                 {note.featuredImageCard && note.image && (
-                  <div className="h-64 overflow-hidden">
+                  <div className="aspect-[16/10] overflow-hidden">
                     <img
                       src={note.image}
                       alt={note.title}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                   </div>
                 )}
-                <div className="p-8 flex-1 flex flex-col justify-between">
+                <div className="p-7 flex-1 flex flex-col justify-between gap-6">
                   <div>
-                    <div className="flex items-center justify-between font-sans text-[9px] tracking-[0.18em] uppercase text-[#9E988E] mb-4">
-                      <span>{note.category}</span>
+                    <div className="flex items-center justify-between gap-4 font-sans text-[11px] tracking-[0.18em] uppercase text-[#9E988E] mb-3">
+                      <span className="text-[#C9A96E]">{note.category}</span>
                       <span>{note.date}</span>
                     </div>
-                    <h3 className="font-serif text-2xl md:text-3xl mb-3">{note.title}</h3>
-                    <p className="font-sans text-xs leading-relaxed text-[#9E988E]">
+                    <h3 className="font-serif text-2xl sm:text-3xl mb-2">{note.title}</h3>
+                    <p className="font-sans text-sm leading-relaxed text-[#9E988E]">
                       {note.excerpt}
                     </p>
                   </div>
-                  <p className="font-sans text-[9px] tracking-[0.2em] uppercase text-[#9E988E]/80 mt-8 pt-4 border-t border-white/[0.06]">
+                  <p className="font-sans text-[11px] tracking-[0.18em] uppercase text-[#F2EDE4]/70">
                     {note.issue}
                   </p>
                 </div>
@@ -1523,26 +1461,26 @@ function JournalPage() {
       </section>
 
       {/* NEWSLETTER */}
-      <section className="w-full bg-[#ECE7DD] text-[#161513] py-20 px-6 text-center">
-        <div className="max-w-lg mx-auto">
-          <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#7A746B] mb-2">
+      <section className="w-full bg-[#ECE7DD] text-[#161513] py-16 md:py-20 px-5 sm:px-8 md:px-12">
+        <div className="max-w-xl mx-auto text-center space-y-4">
+          <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#7A746B]">
             Quarterly Letters
           </p>
-          <h2 className="font-serif text-3xl md:text-4xl mb-3">Receive seasonal menu releases</h2>
-          <p className="font-sans text-xs text-[#5F5A52] mb-8">
+          <h2 className="font-serif text-4xl sm:text-5xl">Receive seasonal menu releases</h2>
+          <p className="font-sans text-sm text-[#5F5A52]">
             Four letters a year announcing new tasting chapters and private cellar dinners.
           </p>
           {subscribed ? (
-            <p className="font-serif italic text-xl text-[#4E262B]">
-              Thank you — you are on the winter letter list.
-            </p>
+            <div className="pt-4 inline-flex items-center gap-2 text-[#4E262B] font-sans text-xs uppercase tracking-[0.18em]">
+              <Check size={16} /> Subscribed to Quarterly Letters
+            </div>
           ) : (
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 setSubscribed(true);
               }}
-              className="flex flex-col sm:flex-row gap-3 justify-center"
+              className="pt-4 flex flex-col sm:flex-row gap-3 justify-center"
             >
               <input
                 required
@@ -1550,11 +1488,11 @@ function JournalPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="your@email.com"
-                className="flex-1 bg-transparent border border-[#161513]/25 px-4 py-3 text-xs focus:outline-none focus:border-[#161513]"
+                className="flex-1 bg-transparent border border-[#161513]/25 px-4 py-3 text-base focus:outline-none focus:border-[#161513] min-h-[48px]"
               />
               <button
                 type="submit"
-                className="bg-[#12110F] text-[#F2EDE4] px-7 py-3 font-sans text-[10px] tracking-[0.2em] uppercase hover:bg-[#2A2824] transition-colors"
+                className="bg-[#12110F] text-[#F2EDE4] px-7 py-3 font-sans text-xs tracking-[0.2em] uppercase hover:bg-[#2A2824] transition-colors min-h-[48px]"
               >
                 Subscribe
               </button>
@@ -1593,21 +1531,23 @@ function ReservationsPage({ preselectedParty }) {
   const scopeRef = useEditorialGSAP(() => {}, []);
 
   return (
-    <div ref={scopeRef} className="w-full">
+    <div ref={scopeRef} className="w-full overflow-hidden">
       {/* HERO */}
-      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-20 px-6 md:px-12">
-        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="w-full bg-[#12110F] text-[#F2EDE4] py-16 md:py-20 px-5 sm:px-8 md:px-12">
+        <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-4">
-            <p className="font-sans text-[10px] tracking-[0.22em] uppercase text-[#C9A96E]">
+            <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#C9A96E]">
               Reservations · Paris
             </p>
-            <h1 className="font-serif text-5xl md:text-6xl font-light">Reserve Your Table</h1>
-            <p className="font-sans text-xs md:text-[13px] leading-relaxed text-[#9E988E] max-w-md">
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-light">
+              Reserve Your Table
+            </h1>
+            <p className="font-sans text-sm leading-relaxed text-[#9E988E] max-w-md">
               Tables are released sixty days in advance at 10:00 CET. We welcome guests Wednesday
               through Sunday evenings.
             </p>
           </div>
-          <div className="lg:col-span-6 aspect-[16/10] overflow-hidden">
+          <div className="lg:col-span-6 aspect-[16/10] overflow-hidden bg-[#1D1C19]">
             <img
               src={IMAGES.diningRoom}
               alt="NOIRÉ dining room tables"
@@ -1618,25 +1558,24 @@ function ReservationsPage({ preselectedParty }) {
       </section>
 
       {/* FORM + SUMMARY */}
-      <section className="w-full bg-[#ECE7DD] text-[#161513] py-20 px-6 md:px-12">
+      <section className="w-full bg-[#ECE7DD] text-[#161513] py-16 md:py-24 px-5 sm:px-8 md:px-12">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <div className="lg:col-span-7">
             {confirmed ? (
-              <div className="p-10 bg-white/50 border border-[#161513]/20 space-y-4">
-                <div className="flex items-center gap-3 text-[#4E262B]">
-                  <Check size={20} />
-                  <p className="font-sans text-[10px] tracking-[0.2em] uppercase">
-                    Request Confirmed
-                  </p>
+              <div className="p-8 border border-[#161513]/20 bg-white/50 space-y-4">
+                <div className="inline-flex items-center gap-2 text-[#4E262B] font-sans text-xs tracking-[0.18em] uppercase">
+                  <Check size={18} /> Reservation Request Received
                 </div>
-                <h2 className="font-serif text-3xl">We look forward to welcoming you.</h2>
-                <p className="font-sans text-xs text-[#5F5A52]">
-                  A confirmation note for <strong>{party}</strong> on <strong>{date}</strong> at{' '}
-                  <strong>{time}</strong> has been prepared for {email || 'your email'}.
+                <h2 className="font-serif text-3xl sm:text-4xl">
+                  We look forward to welcoming you
+                </h2>
+                <p className="font-sans text-sm text-[#5F5A52]">
+                  A confirmation for {party.toLowerCase()} on {date} at {time} will be sent to{' '}
+                  {email || 'your email address'}.
                 </p>
                 <button
                   onClick={() => setConfirmed(false)}
-                  className="font-sans text-[10px] tracking-[0.18em] uppercase border-b border-[#161513] pb-1 pt-2"
+                  className="bg-[#12110F] text-[#F2EDE4] px-7 py-3.5 font-sans text-xs tracking-[0.2em] uppercase hover:bg-[#2A2824] transition-colors min-h-[48px]"
                 >
                   Modify Request
                 </button>
@@ -1647,22 +1586,22 @@ function ReservationsPage({ preselectedParty }) {
                   e.preventDefault();
                   setConfirmed(true);
                 }}
-                className="space-y-10"
+                className="space-y-8"
               >
                 <div>
-                  <p className="font-sans text-[10px] tracking-[0.18em] uppercase text-[#7A746B] mb-3">
+                  <label className="block font-sans text-[11px] tracking-[0.2em] uppercase text-[#7A746B] mb-3">
                     01 · Party Size
-                  </p>
+                  </label>
                   <div className="flex flex-wrap gap-2">
                     {partyOptions.map((opt) => (
                       <button
-                        key={opt}
                         type="button"
+                        key={opt}
                         onClick={() => setParty(opt)}
-                        className={`px-5 py-2.5 font-sans text-[10px] tracking-[0.16em] uppercase border transition-colors ${
+                        className={`px-5 py-3 font-sans text-xs tracking-[0.16em] uppercase border transition-colors min-h-[44px] ${
                           party === opt
                             ? 'bg-[#12110F] text-[#F2EDE4] border-[#12110F]'
-                            : 'bg-transparent border-[#161513]/20 text-[#5F5A52] hover:border-[#161513]'
+                            : 'bg-transparent text-[#161513] border-[#161513]/25 hover:border-[#161513]'
                         }`}
                       >
                         {opt}
@@ -1673,30 +1612,30 @@ function ReservationsPage({ preselectedParty }) {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   <div>
-                    <label className="block font-sans text-[10px] tracking-[0.18em] uppercase text-[#7A746B] mb-3">
+                    <label className="block font-sans text-[11px] tracking-[0.2em] uppercase text-[#7A746B] mb-3">
                       02 · Preferred Date
                     </label>
                     <input
                       type="date"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className="w-full bg-transparent border-b border-[#161513]/25 py-2 text-xs focus:outline-none focus:border-[#161513]"
+                      className="w-full bg-transparent border-b border-[#161513]/30 py-3 text-base focus:outline-none focus:border-[#161513]"
                     />
                   </div>
                   <div>
-                    <p className="font-sans text-[10px] tracking-[0.18em] uppercase text-[#7A746B] mb-3">
+                    <label className="block font-sans text-[11px] tracking-[0.2em] uppercase text-[#7A746B] mb-3">
                       03 · Seating Time
-                    </p>
+                    </label>
                     <div className="flex flex-wrap gap-2">
                       {timeOptions.map((t) => (
                         <button
-                          key={t}
                           type="button"
+                          key={t}
                           onClick={() => setTime(t)}
-                          className={`px-3.5 py-2 font-sans text-[10px] border transition-colors ${
+                          className={`px-4 py-2.5 font-sans text-xs tracking-[0.14em] border transition-colors min-h-[44px] ${
                             time === t
                               ? 'bg-[#12110F] text-[#F2EDE4] border-[#12110F]'
-                              : 'border-[#161513]/20 text-[#5F5A52] hover:border-[#161513]'
+                              : 'bg-transparent text-[#161513] border-[#161513]/25 hover:border-[#161513]'
                           }`}
                         >
                           {t}
@@ -1706,13 +1645,13 @@ function ReservationsPage({ preselectedParty }) {
                   </div>
                 </div>
 
-                <div className="space-y-6 pt-4 border-t border-[#161513]/15">
-                  <p className="font-sans text-[10px] tracking-[0.18em] uppercase text-[#7A746B]">
+                <div className="space-y-6 pt-2 border-t border-[#161513]/15">
+                  <p className="font-sans text-[11px] tracking-[0.2em] uppercase text-[#7A746B]">
                     04 · Guest Details
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label className="block font-sans text-[9px] tracking-[0.16em] uppercase text-[#7A746B] mb-2">
+                      <label className="block font-sans text-[11px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
                         Full Name
                       </label>
                       <input
@@ -1720,11 +1659,11 @@ function ReservationsPage({ preselectedParty }) {
                         value={fullName}
                         onChange={(e) => setFullName(e.target.value)}
                         placeholder="Camille Laurent"
-                        className="w-full bg-transparent border-b border-[#161513]/25 py-2 text-xs focus:outline-none focus:border-[#161513]"
+                        className="w-full bg-transparent border-b border-[#161513]/30 py-3 text-base focus:outline-none focus:border-[#161513]"
                       />
                     </div>
                     <div>
-                      <label className="block font-sans text-[9px] tracking-[0.16em] uppercase text-[#7A746B] mb-2">
+                      <label className="block font-sans text-[11px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
                         Email Address
                       </label>
                       <input
@@ -1733,26 +1672,26 @@ function ReservationsPage({ preselectedParty }) {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="camille@domain.fr"
-                        className="w-full bg-transparent border-b border-[#161513]/25 py-2 text-xs focus:outline-none focus:border-[#161513]"
+                        className="w-full bg-transparent border-b border-[#161513]/30 py-3 text-base focus:outline-none focus:border-[#161513]"
                       />
                     </div>
                   </div>
                   <div>
-                    <label className="block font-sans text-[9px] tracking-[0.16em] uppercase text-[#7A746B] mb-2">
+                    <label className="block font-sans text-[11px] tracking-[0.18em] uppercase text-[#7A746B] mb-2">
                       Dietary Notes or Occasion
                     </label>
                     <input
                       value={notes}
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="Pescatarian adaptation, anniversary table, etc."
-                      className="w-full bg-transparent border-b border-[#161513]/25 py-2 text-xs focus:outline-none focus:border-[#161513]"
+                      className="w-full bg-transparent border-b border-[#161513]/30 py-3 text-base focus:outline-none focus:border-[#161513]"
                     />
                   </div>
                 </div>
 
                 <button
                   type="submit"
-                  className="bg-[#12110F] text-[#F2EDE4] px-8 py-4 font-sans text-[10px] tracking-[0.2em] uppercase hover:bg-[#2A2824] transition-colors"
+                  className="w-full sm:w-auto bg-[#12110F] text-[#F2EDE4] px-10 py-4 font-sans text-xs tracking-[0.2em] uppercase hover:bg-[#2A2824] transition-colors min-h-[48px]"
                 >
                   Confirm Reservation Request
                 </button>
@@ -1760,32 +1699,32 @@ function ReservationsPage({ preselectedParty }) {
             )}
           </div>
 
-          <aside className="lg:col-span-5 bg-[#12110F] text-[#F2EDE4] p-8 md:p-10 space-y-6">
+          <aside className="lg:col-span-5 bg-[#12110F] text-[#F2EDE4] p-8 sm:p-10 space-y-6">
             <div>
-              <p className="font-sans text-[9px] tracking-[0.22em] uppercase text-[#C9A96E] mb-2">
+              <p className="font-sans text-[11px] tracking-[0.22em] uppercase text-[#C9A96E] mb-2">
                 Evening Summary
               </p>
-              <h2 className="font-serif text-3xl font-light">Menu Dégustation</h2>
+              <h2 className="font-serif text-3xl sm:text-4xl font-light">Menu Dégustation</h2>
             </div>
-            <div className="divide-y divide-white/10 text-xs font-sans">
-              <div className="flex justify-between py-4">
+            <div className="divide-y divide-white/[0.12] border-t border-b border-white/[0.12] font-sans text-sm">
+              <div className="py-4 flex justify-between gap-4">
                 <span className="text-[#9E988E]">Party</span>
-                <span>{party}</span>
+                <span className="capitalize">{party.toLowerCase()}</span>
               </div>
-              <div className="flex justify-between py-4">
+              <div className="py-4 flex justify-between gap-4">
                 <span className="text-[#9E988E]">Date</span>
                 <span>{date}</span>
               </div>
-              <div className="flex justify-between py-4">
+              <div className="py-4 flex justify-between gap-4">
                 <span className="text-[#9E988E]">Seating</span>
                 <span>{time}</span>
               </div>
-              <div className="flex justify-between py-4">
+              <div className="py-4 flex justify-between gap-4">
                 <span className="text-[#9E988E]">Tasting Menu</span>
                 <span className="text-[#C9A96E]">€245 / guest</span>
               </div>
             </div>
-            <p className="font-sans text-[11px] leading-relaxed text-[#9E988E] pt-2">
+            <p className="font-sans text-xs leading-relaxed text-[#9E988E]">
               Cancellations or party adjustments are accepted without fee up to 48 hours prior to
               your seating.
             </p>
@@ -1913,4 +1852,4 @@ export default function App() {
       <Footer navigate={navigate} />
     </div>
   );
- }
+}
